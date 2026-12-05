@@ -26,6 +26,7 @@ public class Enemy : MonoBehaviour
 
     [Header("Enemy Animations and Spark effect")]
     public Animator anim; // 敌人的动画组件
+    public ParticleSystem muzzleSpark; // 敌人的枪口火花粒子系统组件
 
     [Header("Enemy States")]
     public float visionRadius; // 敌人的视野范围半径
@@ -72,6 +73,8 @@ public class Enemy : MonoBehaviour
 
         if (!previouslyShoot) // 如果敌人射击状态为false
         {
+            muzzleSpark.Play(); // 播放枪口火花粒子系统组件
+
             RaycastHit hit; // 射线检测结果
 
             if(Physics.Raycast(ShootingRaycastArea.transform.position, ShootingRaycastArea.transform.forward, out hit, shootingRadius)) // 如果射线检测到玩家

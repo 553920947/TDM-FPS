@@ -26,6 +26,7 @@ public class PlayerAI : MonoBehaviour
 
     [Header("Player Animations and Spark effect")] // 玩家动画和火花效果
     public Animator anim; // 玩家动画组件
+    public ParticleSystem muzzleSpark; // 玩家枪口火花效果组件
 
     [Header("Player States")] // 玩家状态
     public float visionRadius; // 玩家视野范围半径
@@ -72,16 +73,13 @@ public class PlayerAI : MonoBehaviour
 
         if (!previouslyShoot) // 如果玩家没有射击过
         {
+            muzzleSpark.Play(); // 玩家枪口火花效果组件播放
+
             RaycastHit hit; // 创建一个射线碰撞检测对象
 
             if(Physics.Raycast(ShootingRaycastArea.transform.position, ShootingRaycastArea.transform.forward, out hit, shootingRadius)) // 如果玩家射击射线检测区域发射射线并检测到碰撞
             {
                 Debug.Log("Shooting" + hit.transform.name); // 打印射击目标名称
-                // PlayerScript playerBody = hit.transform.GetComponent<PlayerScript>(); // 获取射线碰撞对象的脚本组件PlayerScript
-                // if(playerBody != null)
-                // {
-                //     playerBody.playerHitDamage(giveDamage)
-                // }
                 
                 Enemy enemy = hit.transform.GetComponent<Enemy>(); // 获取射线碰撞对象的组件Enemy
                 
@@ -133,7 +131,7 @@ public class PlayerAI : MonoBehaviour
 
         Debug.Log("Spawn"); // 打印重生信息
 
-        presentHealth = 120f; // 玩家当前生命值为120
+        presentHealth = 200f; // 玩家当前生命值为200
         PlayerSpeed = 1f; // 玩家速度为1
         shootingRadius = 10f; // 玩家射击范围为10
         visionRadius = 100f; // 玩家视野范围半径为100
