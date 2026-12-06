@@ -36,6 +36,8 @@ public class PlayerScript : MonoBehaviour
     public float surfaceDistance = 0.4f;  // 玩家地面检测点的检测距离，默认值为0.4，用于判断玩家是否接触到地面
     public LayerMask surfaceMask;  // 地面层的LayerMask，用于检测玩家是否接触到地面
 
+    
+
     private void Start()
     {
         Cursor.lockState = CursorLockMode.Locked; // 锁定鼠标光标，使鼠标光标始终位于屏幕中心

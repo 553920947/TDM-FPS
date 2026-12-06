@@ -26,6 +26,11 @@ public class Rifle : MonoBehaviour
     public GameObject WoodedEffect; // 命中特效：用于模拟枪械命中目标时的特效
     public GameObject goreEffect; // 命中特效：用于模拟枪械命中敌人时的特效
 
+    [Header("Sound Effects")]
+    public AudioSource audioSource; // 音频源组件，用于播放音效
+    public AudioClip shootingSound; // 射击音效
+    public AudioClip realodingSound; 
+
     private void Start()
     {
         ResolveCam(); // 启动时自动解析一次相机，避免第一枪时cam为空
@@ -119,6 +124,7 @@ public class Rifle : MonoBehaviour
         }
 
         muzzleSpark.Play(); // 播放枪口火花特效：模拟枪械开火时的火花效果
+        audioSource.PlayOneShot(shootingSound);
 
         RaycastHit hitInfo; // 射线检测信息：用于接收被射线命中的物体的详细信息
 
@@ -155,6 +161,7 @@ public class Rifle : MonoBehaviour
         Debug.Log("Reloading..."); // 在Console窗口输出装填提示
         // animtion and audio  
         animator.SetBool("Reloading", true); // 设置动画状态为装填状态
+        audioSource.PlayOneShot(realodingSound); 
         yield return new WaitForSeconds(reloadingTime); // 等待装填时间结束 
         // animation 
         animator.SetBool("Reloading", false); // 设置动画状态为非装填状态

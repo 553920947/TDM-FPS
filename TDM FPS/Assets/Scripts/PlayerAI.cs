@@ -34,6 +34,10 @@ public class PlayerAI : MonoBehaviour
     public bool enemyInvisionRadius; // 敌人是否在视野范围内
     public bool enemyInShootingRadius; // 敌人是否在射击范围内
     // public bool isPlayer = false; // 玩家是否存在
+
+    [Header("Sound Effects")]
+    public AudioSource audioSource;
+    public AudioClip shootingSound;
     
 
     private void Awake()
@@ -74,6 +78,7 @@ public class PlayerAI : MonoBehaviour
         if (!previouslyShoot) // 如果玩家没有射击过
         {
             muzzleSpark.Play(); // 玩家枪口火花效果组件播放
+            audioSource.PlayOneShot(shootingSound);
 
             RaycastHit hit; // 创建一个射线碰撞检测对象
 
