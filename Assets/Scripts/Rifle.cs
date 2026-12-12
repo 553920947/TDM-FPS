@@ -15,8 +15,8 @@ public class Rifle : MonoBehaviour
 
     [Header("Rifle Ammunition and shooting")]
     private float nextTimeToShoot = 0f; // 下一次开火的时间点：用于记录上一次开火后多少秒内不能再次开火（单位：秒）
-    private int maximumAmmunition = 20; // 最大弹药量：枪械一次性可装填的子弹数量
-    private int mag = 15; // 当前弹药量：枪械当前已装填的子弹数量
+    private int maximumAmmunition = 30; // 最大弹药量：枪械一次性可装填的子弹数量
+    private int mag = 20; // 当前弹药量：枪械当前已装填的子弹数量
     private int presentAmmunition; // 当前弹药量：枪械当前已装填的子弹数量（用于UI显示）
     public float reloadingTime = 1.3f; // 装填时间：枪械装填子弹所需的时间（单位：秒）
     private bool setReloading = false; // 是否正在装填：用于控制装填状态，防止在装填过程中再次开火
@@ -122,6 +122,10 @@ public class Rifle : MonoBehaviour
         {
             mag--; // 扣除当前弹药量：每次开火消耗一发子弹
         }
+
+        //update UI
+        AmmoCount.occurrence.UpdateAmmoText(presentAmmunition); // 更新UI显示当前弹药量
+        AmmoCount.occurrence.UpdateMagText(mag); // 更新UI显示当前弹夹数量
 
         muzzleSpark.Play(); // 播放枪口火花特效：模拟枪械开火时的火花效果
         audioSource.PlayOneShot(shootingSound);
