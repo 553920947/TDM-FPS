@@ -35,6 +35,11 @@ public class Enemy : MonoBehaviour
     public bool playerInshootingRadius; // 玩家是否在敌人的射击范围内
     public bool isPlayer = false; // 玩家是否存在
 
+    [Header("Sound Effects")]
+    public AudioSource audioSource; // 敌人的音频源组件
+    public AudioClip shootingSound; // 敌人的射击音效
+
+
     private void Awake()
     {
         enemyAgent = GetComponent<NavMeshAgent>(); // 获取敌人的导航代理组件
@@ -74,6 +79,7 @@ public class Enemy : MonoBehaviour
         if (!previouslyShoot) // 如果敌人射击状态为false
         {
             muzzleSpark.Play(); // 播放枪口火花粒子系统组件
+            audioSource.PlayOneShot(shootingSound); // 播放射击音效
 
             RaycastHit hit; // 射线检测结果
 
@@ -97,15 +103,17 @@ public class Enemy : MonoBehaviour
                         playerBody.PlayerAIHitDamage(giveDamage); // 玩家AI受到伤害
                     }
                 }
-
+                
+                anim.SetBool("Running", false);
+                anim.SetBool("Shooting", true);
             }
 
-            anim.SetBool("Running", false);
-            anim.SetBool("Shooting", true);
+
+            previouslyShoot = true;
+            Invoke(nameof(ActiveShooting), timebtwShoot); // 调用ActiveShooting方法，传入敌人射击时间间隔
         }
 
-        previouslyShoot = true;
-        Invoke(nameof(ActiveShooting), timebtwShoot); // 调用ActiveShooting方法，传入敌人射击时间间隔
+        
     }
 
     private void ActiveShooting() // 敌人射击方法

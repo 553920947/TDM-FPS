@@ -92,15 +92,17 @@ public class PlayerAI : MonoBehaviour
                 {
                    enemy.enemyHitDamage(giveDamage); // 敌人受到伤害方法，传入玩家造成的伤害值
                 }
+
+                anim.SetBool("Running", false); // 玩家动画组件设置跑步状态为false
+                anim.SetBool("Shooting", true); // 玩家动画组件设置射击状态为true
                 
             }
 
-            anim.SetBool("Running", false); // 玩家动画组件设置跑步状态为false
-            anim.SetBool("Shooting", true); // 玩家动画组件设置射击状态为true
+            previouslyShoot = true; // 玩家射击状态为true
+            Invoke(nameof(ActiveShooting), timebtwShoot); // 调用玩家射击方法，传入玩家射击间隔时间   
         }
 
-        previouslyShoot = true; // 玩家射击状态为true
-        Invoke(nameof(ActiveShooting), timebtwShoot); // 调用玩家射击方法，传入玩家射击间隔时间
+        
     }
 
     private void ActiveShooting() // 玩家射击方法
