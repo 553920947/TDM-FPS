@@ -38,6 +38,8 @@ public class PlayerAI : MonoBehaviour
     [Header("Sound Effects")]
     public AudioSource audioSource;
     public AudioClip shootingSound;
+
+    public ScoreManager scoreManager;
     
 
     private void Awake()
@@ -134,9 +136,13 @@ public class PlayerAI : MonoBehaviour
 
         Debug.Log("Dead"); // 打印死亡信息
 
+        gameObject.GetComponent<CapsuleCollider>().enabled = false;
+        scoreManager.enemyKills += 1;
+
         yield return new WaitForSeconds(5f); // 等待5秒
 
         Debug.Log("Spawn"); // 打印重生信息
+        gameObject.GetComponent<CapsuleCollider>().enabled = true;
 
         presentHealth = 200f; // 玩家当前生命值为200
         PlayerSpeed = 1f; // 玩家速度为1

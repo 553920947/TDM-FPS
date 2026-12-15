@@ -582,6 +582,7 @@ MonoBehaviour:
   playerInvisionRadius: 0
   playerInshootingRadius: 0
   isPlayer: 1
+  scoreManager: {fileID: 4720468195635530342}
   audioSource: {fileID: 133301614}
   shootingSound: {fileID: 0}
 --- !u!4 &133301613
@@ -896,7 +897,7 @@ GameObject:
   - component: {fileID: 211224233}
   - component: {fileID: 211224232}
   m_Layer: 5
-  m_Name: EnemyScore
+  m_Name: PlayerScore
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1485,11 +1486,12 @@ MonoBehaviour:
   anim: {fileID: 340731033}
   muzzleSpark: {fileID: 6993588181195695351}
   visionRadius: 100
-  shootingRadius: 10
+  shootingRadius: 8
   enemyInvisionRadius: 0
   enemyInShootingRadius: 0
   audioSource: {fileID: 340731037}
   shootingSound: {fileID: 8300000, guid: 33ddebad4231baa4182361e083e62e1e, type: 3}
+  scoreManager: {fileID: 4720468195635530342}
 --- !u!4 &340731035
 Transform:
   m_ObjectHideFlags: 0
@@ -2554,11 +2556,12 @@ MonoBehaviour:
   anim: {fileID: 535321061}
   muzzleSpark: {fileID: 1249992821}
   visionRadius: 100
-  shootingRadius: 10
+  shootingRadius: 9
   enemyInvisionRadius: 0
   enemyInShootingRadius: 0
   audioSource: {fileID: 535321058}
   shootingSound: {fileID: 8300000, guid: 33ddebad4231baa4182361e083e62e1e, type: 3}
+  scoreManager: {fileID: 4720468195635530342}
 --- !u!1 &543824513
 GameObject:
   m_ObjectHideFlags: 0
@@ -2571,7 +2574,7 @@ GameObject:
   - component: {fileID: 543824516}
   - component: {fileID: 543824515}
   m_Layer: 5
-  m_Name: PlayerScore
+  m_Name: EnemyScore
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3348,7 +3351,7 @@ GameObject:
   - component: {fileID: 686491902}
   - component: {fileID: 686491901}
   m_Layer: 5
-  m_Name: EnemyScoreCounter
+  m_Name: 'PlayerScoreCounter   '
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3386,7 +3389,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+  m_Color: {r: 0.12393474, g: 0.046991818, b: 0.9056604, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -4030,6 +4033,7 @@ MonoBehaviour:
   playerInvisionRadius: 0
   playerInshootingRadius: 0
   isPlayer: 1
+  scoreManager: {fileID: 4720468195635530342}
   audioSource: {fileID: 821470959}
   shootingSound: {fileID: 0}
 --- !u!82 &821470959
@@ -4948,6 +4952,7 @@ MonoBehaviour:
   playerInvisionRadius: 0
   playerInshootingRadius: 0
   isPlayer: 1
+  scoreManager: {fileID: 4720468195635530342}
   audioSource: {fileID: 1017641936}
   shootingSound: {fileID: 0}
 --- !u!4 &1017641935
@@ -12049,7 +12054,7 @@ GameObject:
   - component: {fileID: 1866145134}
   - component: {fileID: 1866145133}
   m_Layer: 5
-  m_Name: PlayerScoreCounter
+  m_Name: EnemyScoreCounter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12087,7 +12092,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+  m_Color: {r: 0.8980392, g: 0.039215658, b: 0.039215658, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -12236,6 +12241,7 @@ MonoBehaviour:
   playerInvisionRadius: 0
   playerInshootingRadius: 0
   isPlayer: 1
+  scoreManager: {fileID: 4720468195635530342}
   audioSource: {fileID: 1898221703}
   shootingSound: {fileID: 0}
 --- !u!4 &1898221702
@@ -12677,6 +12683,7 @@ MonoBehaviour:
   enemyInShootingRadius: 0
   audioSource: {fileID: 1943263055}
   shootingSound: {fileID: 8300000, guid: 33ddebad4231baa4182361e083e62e1e, type: 3}
+  scoreManager: {fileID: 4720468195635530342}
 --- !u!195 &1943263053
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -52684,8 +52691,8 @@ RectTransform:
   m_Children:
   - {fileID: 4720468195169934947}
   - {fileID: 573764039}
-  - {fileID: 543824514}
   - {fileID: 211224231}
+  - {fileID: 543824514}
   - {fileID: 1539750967}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -52769,7 +52776,7 @@ GameObject:
   - component: {fileID: 4720468195635530337}
   - component: {fileID: 4720468195635530338}
   - component: {fileID: 4720468195635530339}
-  - component: {fileID: 4720468195635530341}
+  - component: {fileID: 4720468195635530342}
   m_Layer: 5
   m_Name: PlayerUI
   m_TagString: Untagged
@@ -52777,7 +52784,7 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &4720468195635530341
+--- !u!114 &4720468195635530342
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -52786,10 +52793,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 4720468195635530340}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3274f65287803674ca433e532018738a, type: 3}
+  m_Script: {fileID: 11500000, guid: 92a512f8e93c1a441b1d6a1fa1837d3a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HealthBar
-  healthbarSlider: {fileID: 4720468195169934946}
+  m_EditorClassIdentifier: Assembly-CSharp::ScoreManager
+  kills: 0
+  enemyKills: 0
+  playerKillCounter: {fileID: 686491901}
+  enemyKillCounter: {fileID: 1866145133}
+  Maintext: {fileID: 1410759072}
 --- !u!222 &4720468195926701587
 CanvasRenderer:
   m_ObjectHideFlags: 0

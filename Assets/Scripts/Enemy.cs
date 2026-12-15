@@ -35,6 +35,8 @@ public class Enemy : MonoBehaviour
     public bool playerInshootingRadius; // 玩家是否在敌人的射击范围内
     public bool isPlayer = false; // 玩家是否存在
 
+    public ScoreManager scoreManager;
+
     [Header("Sound Effects")]
     public AudioSource audioSource; // 敌人的音频源组件
     public AudioClip shootingSound; // 敌人的射击音效
@@ -146,11 +148,14 @@ public class Enemy : MonoBehaviour
         // animations // 播放敌人死亡动画
 
         Debug.Log("已死亡！"); // 打印日志，通知敌人已死亡
+        gameObject.GetComponent<CapsuleCollider>().enabled = false;
+        scoreManager.kills += 1;
         
         yield return new WaitForSeconds(5f); // 等待5秒后重生
         // 重生逻辑
 
         Debug.Log("已重生！"); // 打印日志，通知敌人已重生
+        gameObject.GetComponent<CapsuleCollider>().enabled = true;
 
         presentHealth = 120f; // 重生后恢复敌人的生命值
         enemySpeed = 1f; // 重生后恢复敌人的移动速度
