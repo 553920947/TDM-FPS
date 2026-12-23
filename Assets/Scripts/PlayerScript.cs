@@ -6,7 +6,7 @@ using System.Collections.Generic;
 public class PlayerScript : MonoBehaviour
 {
     [Header("Player Health Things")]
-    private float playerHealth = 2000f; // 玩家初始生命值
+    private float playerHealth = 1000f; // 玩家初始生命值
     private float presentHealth; // 玩家当前生命值
     public HealthBar healthBar; // 玩家生命值显示UI组件
 
