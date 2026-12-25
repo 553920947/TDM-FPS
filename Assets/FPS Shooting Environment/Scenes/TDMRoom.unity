@@ -574,7 +574,7 @@ MonoBehaviour:
     m_Bits: 64
   Spawn: {fileID: 1850099707}
   EnemyCharacter: {fileID: 133301613}
-  timebtwShoot: 0.2
+  timebtwShoot: 0.25
   anim: {fileID: 133301611}
   muzzleSpark: {fileID: 428454054433563647}
   visionRadius: 200
@@ -1472,7 +1472,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAI
   giveDamage: 5
-  PlayerSpeed: 3
+  PlayerSpeed: 1
   PlayerAgent: {fileID: 340731032}
   LookPoint: {fileID: 887460368}
   ShootingRaycastArea: {fileID: 1115098129}
@@ -1482,10 +1482,10 @@ MonoBehaviour:
     m_Bits: 128
   Spawn: {fileID: 1660689080}
   PlayerCharacter: {fileID: 340731035}
-  timebtwShoot: 0.1
+  timebtwShoot: 0.25
   anim: {fileID: 340731033}
   muzzleSpark: {fileID: 6993588181195695351}
-  visionRadius: 100
+  visionRadius: 200
   shootingRadius: 8
   enemyInvisionRadius: 0
   enemyInShootingRadius: 0
@@ -2542,7 +2542,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAI
   giveDamage: 5
-  PlayerSpeed: 3
+  PlayerSpeed: 1
   PlayerAgent: {fileID: 535321060}
   LookPoint: {fileID: 2062874087}
   ShootingRaycastArea: {fileID: 430084562}
@@ -2552,10 +2552,10 @@ MonoBehaviour:
     m_Bits: 128
   Spawn: {fileID: 765455310}
   PlayerCharacter: {fileID: 535321057}
-  timebtwShoot: 0.1
+  timebtwShoot: 0.25
   anim: {fileID: 535321061}
   muzzleSpark: {fileID: 1249992821}
-  visionRadius: 100
+  visionRadius: 200
   shootingRadius: 9
   enemyInvisionRadius: 0
   enemyInShootingRadius: 0
@@ -4205,7 +4205,7 @@ MonoBehaviour:
     m_Bits: 64
   Spawn: {fileID: 1070096978}
   EnemyCharacter: {fileID: 821470954}
-  timebtwShoot: 0.2
+  timebtwShoot: 0.25
   anim: {fileID: 821470957}
   muzzleSpark: {fileID: 251947157525392458}
   visionRadius: 200
@@ -5146,7 +5146,7 @@ MonoBehaviour:
     m_Bits: 64
   Spawn: {fileID: 296404690}
   EnemyCharacter: {fileID: 1017641935}
-  timebtwShoot: 0.2
+  timebtwShoot: 0.25
   anim: {fileID: 1017641933}
   muzzleSpark: {fileID: 5872626694189265113}
   visionRadius: 200
@@ -12615,7 +12615,7 @@ MonoBehaviour:
     m_Bits: 64
   Spawn: {fileID: 1324001606}
   EnemyCharacter: {fileID: 1898221702}
-  timebtwShoot: 0.2
+  timebtwShoot: 0.25
   anim: {fileID: 1898221700}
   muzzleSpark: {fileID: 5872626694206724532}
   visionRadius: 200
@@ -13046,7 +13046,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAI
   giveDamage: 5
-  PlayerSpeed: 3
+  PlayerSpeed: 1
   PlayerAgent: {fileID: 1943263053}
   LookPoint: {fileID: 887460368}
   ShootingRaycastArea: {fileID: 1615797496}
@@ -13056,10 +13056,10 @@ MonoBehaviour:
     m_Bits: 128
   Spawn: {fileID: 652534498}
   PlayerCharacter: {fileID: 1943263050}
-  timebtwShoot: 0.1
+  timebtwShoot: 0.25
   anim: {fileID: 1943263051}
   muzzleSpark: {fileID: 5872626693635019006}
-  visionRadius: 100
+  visionRadius: 200
   shootingRadius: 10
   enemyInvisionRadius: 0
   enemyInShootingRadius: 0
