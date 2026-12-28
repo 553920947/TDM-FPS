@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using UnityStandardAssets.CrossPlatformInput;
 
 // 玩家控制器脚本，继承自MonoBehaviour以实现Unity组件功能
 public class PlayerScript : MonoBehaviour
@@ -123,21 +124,38 @@ public class PlayerScript : MonoBehaviour
 
     void Jump()
     {
-    // 检测是否按下跳跃键且角色在地面上
-        if(Input.GetButtonDown("Jump") && onSurface)
+        if(mobileInputs == true)
         {
-            animator.SetBool("Walk", false);  // 设置动画参数"Walk"为false，停止触发行走动画
-            animator.SetTrigger("Jump"); // 设置动画参数"Jump"为true，触发跳跃动画
-        // 使用物理公式计算初始跳跃速度
-        // velocity.y = Mathf.Sqrt(jumpRange * -2 * gravity);
-        // 这里的jumpRange应该是跳跃高度，gravity是重力加速度
-           velocity.y = Mathf.Sqrt(jumpRange * -2 * gravity);   
-        
+            if(CrossPlatformInputManager.GetButtonDown("Jump") && onSurface)
+            {
+                animator.SetBool("Walk", false);
+                animator.SetTrigger("Jump");
+                velocity.y = Mathf.Sqrt(jumpRange * 2 * gravity);
+            }
+            else
+            {
+                animator.ResetTrigger("Jump"); 
+            }
         }
         else
         {
-            animator.ResetTrigger("Jump"); // 重置动画参数"Jump"，停止触发跳跃动画
+            // 检测是否按下跳跃键且角色在地面上
+            if(Input.GetButtonDown("Jump") && onSurface)
+            {
+                animator.SetBool("Walk", false);  // 设置动画参数"Walk"为false，停止触发行走动画
+                animator.SetTrigger("Jump"); // 设置动画参数"Jump"为true，触发跳跃动画
+                // 使用物理公式计算初始跳跃速度
+                // velocity.y = Mathf.Sqrt(jumpRange * -2 * gravity);
+                // 这里的jumpRange应该是跳跃高度，gravity是重力加速度
+                velocity.y = Mathf.Sqrt(jumpRange * -2 * gravity);   
+            
+            }
+            else
+            {
+                animator.ResetTrigger("Jump"); // 重置动画参数"Jump"，停止触发跳跃动画
+            } 
         }
+        
     }
 
     void Sprint()
