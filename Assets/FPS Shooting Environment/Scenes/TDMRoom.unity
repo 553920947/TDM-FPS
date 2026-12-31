@@ -5079,6 +5079,7 @@ MonoBehaviour:
   mobileInputs: 1
   joystick: {fileID: 8404614512605911069}
   Sprintjoystick: {fileID: 7580032551183880758}
+  jumpBufferTime: 0.12
 --- !u!114 &1007276034
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5342,7 +5343,7 @@ Transform:
   m_GameObject: {fileID: 1017641930}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 7.67, y: 0.00478, z: 3.4500008}
+  m_LocalPosition: {x: 1.15, y: 0.00478, z: -0.76}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -44390,9 +44391,9 @@ RectTransform:
   - {fileID: 2394304042262163001}
   m_Father: {fileID: 4720468195635530336}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: -2.2722168, y: 323}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: -961.15, y: -757}
   m_SizeDelta: {x: 1922.3, y: 757}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &2394304042006369312
